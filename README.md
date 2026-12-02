@@ -10,11 +10,11 @@ come from a controller array. Database migrations are included and run at startu
 
 ## Stack and requirements
 
-- Laravel 10, PHP 8.3, Composer 2, SQLite, Blade, Bootstrap via CDN.
-- Docker Desktop (running with Linux containers), or Docker Engine on Linux.
-- Git for repository operations.
-- Internet for the first build and for Bootstrap styling in the browser.
-- No host PHP, Composer, Node.js, or MySQL is needed for the Docker route.
+* Laravel 10, PHP 8.3, Composer 2, SQLite, Blade, Bootstrap via CDN.
+* Docker Desktop (running with Linux containers), or Docker Engine on Linux.
+* Git for repository operations.
+* Internet for the first build and for Bootstrap styling in the browser.
+* No host PHP, Composer, Node.js, or MySQL is needed for the Docker route.
 
 ## Run with Docker
 
@@ -100,8 +100,22 @@ actual assignment evidence.
 Adapted from the supplied Volunteer Portal Web Programming coursework, built on
 the Laravel application skeleton. Laravel framework and dependency licensing
 remain with their respective authors; package metadata is in `composer.lock`.
-Docker configuration and documentation were prepared with ChatGPT assistance.
+Docker configuration and documentation were prepared with minor ChatGPT assistance.
 
-Prepared files have been inspected statically. Docker build, browser checks, local
-setup, GitHub publication, and screenshots still require execution. Replace this
-status with actual results once verified; do not present pending checks as passed.
+Verified on Windows 11 using Docker Desktop with Linux containers:
+
+
+- Built the image successfully as volunteer-portal:1.0.
+- Started the container with port mapping 127.0.0.1:8000:8000.
+- Confirmed application key generation and all nine database migrations.
+- Loaded the homepage at http://127.0.0.1:8000.
+- Submitted the registration form for opportunity 2 and verified the
+  received name, email, opportunity ID, and notes.
+- Confirmed the container was running using docker ps.
+- Stopped and started the same container, then confirmed the homepage
+  loaded again.
+
+
+Registration currently displays submitted data using dd(); it does not
+save registrations to the database. These were manual checks, not an
+automated test suite.
