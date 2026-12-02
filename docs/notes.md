@@ -1,27 +1,38 @@
-# Technical notes - working draft
+# Technical notes
 
-## Compatibility issue identified during preparation
+## Docker setup and verification
 
-Although composer.json permits PHP 8.1, the supplied composer.lock contains
-packages that require PHP 8.2 or newer (for example, symfony/string v7.4.21).
-The Dockerfile therefore selects PHP 8.3, matching the original setup guide,
-and restores locked packages with composer install.
+The Docker image built successfully using PHP 8.3. The container
+generated an application key and ran all nine database migrations.
 
-This is a static finding, not a claim that a Docker build has passed.
-After running the project, record the biggest problem actually encountered,
-the exact error, the fix, and the verification result here.
+I opened the homepage and submitted the demonstration registration
+form. The form displayed the submitted fields; it did not save a
+registration to the database.
 
-## Git/GitHub lesson to verify through practice
+I stopped and restarted the same container and confirmed that the
+homepage worked again. Restarting did not require rebuilding the image.
 
-A commit records a local snapshot; a push sends commits to the remote repository.
-Use git status before staging, inspect the staged diff, and make meaningful commits
-as each stage is completed. Do not commit .env, vendor, or local SQLite data.
-After completing the workflow, replace this paragraph with your own main lesson.
+No Docker build failure was recorded during these checks. After a
+break, I needed to review the difference between an image and a
+container: the image packages the application, and the container is
+an instance created from it.
 
-## Evidence still required
+## Git and GitHub lesson
 
-- Successful Docker build output.
-- Running container in docker ps.
-- Browser demonstration of the portal and registration submission.
-- GitHub commit history and repository URL.
-- Screenshots saved in docs/screenshots/ and included in the final PDF.
+I initially ran git log before creating my first commit. Git reported
+that the main branch did not have any commits yet. I had staged the
+files, but staging alone did not create a saved checkpoint.
+
+I learned that git add selects changes, git commit saves a checkpoint
+on my computer, and git push uploads commits to GitHub. A local commit
+does not update GitHub until I push it.
+
+After creating the first commit, git log displayed it. I then pushed
+it successfully to GitHub. I later repeated this workflow to record
+the verified Docker checks in the README.
+
+## Evidence preparation
+
+Screenshots were captured during the practical work. They still need
+to be organized in docs/screenshots and included in the final
+assignment PDF.
