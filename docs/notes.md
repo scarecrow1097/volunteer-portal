@@ -33,6 +33,9 @@ the verified Docker checks in the README.
 
 ## Evidence preparation
 
-Screenshots were captured during the practical work. They still need
-to be organized in docs/screenshots and included in the final
-assignment PDF.
+Nine screenshots are organized in docs/screenshots/assignment2
+and have been committed and pushed to GitHub. They document the
+Docker build, running container, application checks, startup logs,
+Git workflow, and initial tool setup.
+
+The final assignment PDF is still being prepared.
